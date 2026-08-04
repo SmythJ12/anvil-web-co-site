@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anvil Web Co. — Websites forged for local businesses</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800;900&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --iron:#1E1D1B;
+    --steel:#4A4A47;
+    --stone:#E8E6E1;
+    --stone-dim:#DAD7CF;
+    --ember:#D64510;
+    --ember-bright:#F2661C;
+    --brass:#C9A227;
+    --white:#FAF9F6;
+    --display: 'Big Shoulders Display', sans-serif;
+    --body: 'Inter', sans-serif;
+    --mono: 'IBM Plex Mono', monospace;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--stone);
+    color:var(--iron);
+    font-family:var(--body);
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important; transition:none !important;}
+  }
+  a{color:inherit;text-decoration:none;}
+  img,svg{display:block;max-width:100%;}
+
+  .wrap{max-width:1180px;margin:0 auto;padding:0 32px;}
+  @media (max-width:640px){.wrap{padding:0 20px;}}
+
+  /* ---------- Nav ---------- */
+  nav{
+    position:sticky;top:0;z-index:50;
+    background:rgba(232,230,225,0.92);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid rgba(30,29,27,0.1);
+  }
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:76px;}
+  .logo{
+    font-family:var(--display);
+    font-weight:900;
+    font-size:24px;
+    letter-spacing:0.02em;
+    display:flex;align-items:center;gap:10px;
+  }
+  .logo .mark{
+    width:26px;height:26px;
+    flex-shrink:0;
+  }
+  .nav-links{display:flex;gap:36px;font-size:14px;font-weight:600;}
+  .nav-links a{
+    color:var(--steel);
+    transition:color 0.15s;
+    position:relative;
+  }
+  .nav-links a:hover{color:var(--ember);}
+  .nav-cta{
+    background:var(--iron);color:var(--white);
+    padding:11px 22px;border-radius:2px;
+    font-size:14px;font-weight:600;
+    transition:background 0.15s;
+  }
+  .nav-cta:hover{background:var(--ember);}
+  .nav-mobile-toggle{display:none;}
+  @media (max-width:820px){
+    .nav-links{display:none;}
+    .nav-mobile-toggle{display:block;background:none;border:none;font-family:var(--mono);font-size:13px;color:var(--iron);}
+  }
+
+  /* ---------- Hero ---------- */
+  .hero{
+    position:relative;
+    padding:100px 0 120px;
+    overflow:hidden;
+  }
+  .hero .wrap{position:relative;z-index:2;}
+  .eyebrow{
+    font-family:var(--mono);
+    font-size:13px;
+    letter-spacing:0.08em;
+    color:var(--ember);
+    text-transform:uppercase;
+    margin-bottom:22px;
+    display:flex;align-items:center;gap:10px;
+  }
+  .eyebrow::before{
+    content:'';width:24px;height:1px;background:var(--ember);
+  }
+  .hero h1{
+    font-family:var(--display);
+    font-weight:900;
+    font-size:clamp(48px, 8vw, 104px);
+    line-height:0.92;
+    letter-spacing:-0.01em;
+    max-width:920px;
+  }
+  .hero h1 .strike-word{
+    position:relative;
+    display:inline-block;
+    color:var(--ember);
+  }
+  .hero p.lede{
+    font-size:19px;
+    color:var(--steel);
+    max-width:520px;
+    margin-top:28px;
+    line-height:1.6;
+  }
+  .hero-cta-row{
+    margin-top:44px;
+    display:flex;
+    gap:18px;
+    align-items:center;
+    flex-wrap:wrap;
+  }
+  .btn-primary{
+    background:var(--iron);color:var(--white);
+    padding:16px 32px;
+    font-weight:600;font-size:15px;
+    border-radius:2px;
+    border:1px solid var(--iron);
+    transition:all 0.15s;
+    display:inline-flex;align-items:center;gap:10px;
+  }
+  .btn-primary:hover{background:var(--ember);border-color:var(--ember);transform:translateY(-1px);}
+  .btn-ghost{
+    padding:16px 24px;
+    font-weight:600;font-size:15px;
+    color:var(--iron);
+    border-bottom:1px solid var(--iron);
+    transition:all 0.15s;
+  }
+  .btn-ghost:hover{color:var(--ember);border-color:var(--ember);}
+
+  /* Anvil mark */
+  .mark path{fill:var(--iron);}
+  .hero-anvil{
+    position:absolute;
+    right:-60px;top:50%;
+    transform:translateY(-50%);
+    width:520px;
+    opacity:0.06;
+    z-index:1;
+  }
+  @media (max-width:900px){.hero-anvil{display:none;}}
+
+  /* Spark burst - signature element, triggers once on load */
+  .spark{
+    position:absolute;
+    width:3px;height:3px;
+    background:var(--ember-bright);
+    border-radius:50%;
+    opacity:0;
+  }
+
+  /* ---------- Seam divider (signature recurring element) ---------- */
+  .seam{
+    height:28px;
+    width:100%;
+    position:relative;
+    overflow:hidden;
+  }
+  .seam svg{width:100%;height:100%;display:block;}
+
+  /* ---------- Section shared ---------- */
+  section{padding:100px 0;}
+  .section-head{max-width:640px;margin-bottom:64px;}
+  .section-label{
+    font-family:var(--mono);
+    font-size:13px;
+    color:var(--ember);
+    text-transform:uppercase;
+    letter-spacing:0.08em;
+    margin-bottom:16px;
+  }
+  h2{
+    font-family:var(--display);
+    font-weight:800;
+    font-size:clamp(32px,4.5vw,52px);
+    line-height:1.02;
+    letter-spacing:-0.01em;
+  }
+  .section-head p{
+    color:var(--steel);
+    font-size:17px;
+    margin-top:18px;
+    max-width:520px;
+  }
+
+  /* ---------- Who it's for ---------- */
+  .for-band{background:var(--iron);color:var(--white);}
+  .for-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:1px;
+    background:rgba(250,249,246,0.12);
+    border:1px solid rgba(250,249,246,0.12);
+    margin-top:8px;
+  }
+  @media (max-width:820px){.for-grid{grid-template-columns:repeat(2,1fr);}}
+  .for-card{
+    background:var(--iron);
+    padding:36px 28px;
+    transition:background 0.2s;
+  }
+  .for-card:hover{background:#2a2926;}
+  .for-card .num{
+    font-family:var(--mono);
+    font-size:12px;
+    color:var(--brass);
+    margin-bottom:20px;
+    display:block;
+  }
+  .for-card h3{
+    font-family:var(--display);
+    font-weight:800;
+    font-size:22px;
+    margin-bottom:10px;
+  }
+  .for-card p{color:#B8B6AF;font-size:14px;line-height:1.6;}
+
+  /* ---------- Process ---------- */
+  .process-list{border-top:1px solid rgba(30,29,27,0.15);}
+  .process-item{
+    display:grid;
+    grid-template-columns:80px 1fr 1fr;
+    gap:32px;
+    padding:36px 0;
+    border-bottom:1px solid rgba(30,29,27,0.15);
+    align-items:start;
+  }
+  @media (max-width:760px){
+    .process-item{grid-template-columns:50px 1fr;}
+    .process-item .p-desc{grid-column:2;}
+  }
+  .process-item .p-num{
+    font-family:var(--display);
+    font-weight:900;
+    font-size:36px;
+    color:var(--ember);
+  }
+  .process-item h3{
+    font-family:var(--display);
+    font-weight:800;
+    font-size:24px;
+  }
+  .process-item p{color:var(--steel);font-size:15px;line-height:1.6;}
+
+  /* ---------- Work ---------- */
+  .work-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:24px;
+  }
+  @media (max-width:900px){.work-grid{grid-template-columns:1fr;}}
+  .work-card{
+    background:var(--white);
+    border:1px solid rgba(30,29,27,0.1);
+    overflow:hidden;
+    transition:transform 0.2s, box-shadow 0.2s;
+  }
+  .work-card:hover{transform:translateY(-4px);box-shadow:0 16px 32px rgba(30,29,27,0.12);}
+  .work-thumb{
+    height:180px;
+    display:flex;align-items:center;justify-content:center;
+    font-family:var(--mono);
+    font-size:13px;
+    color:rgba(30,29,27,0.35);
+    position:relative;
+  }
+  .work-body{padding:24px;}
+  .work-tag{
+    font-family:var(--mono);font-size:11px;
+    color:var(--ember);text-transform:uppercase;letter-spacing:0.06em;
+  }
+  .work-body h3{
+    font-family:var(--display);font-weight:800;font-size:22px;
+    margin-top:8px;
+  }
+  .work-body p{color:var(--steel);font-size:14px;margin-top:8px;}
+
+  /* ---------- Pricing ---------- */
+  .price-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:24px;
+  }
+  @media (max-width:900px){.price-grid{grid-template-columns:1fr;}}
+  .price-card{
+    border:1px solid rgba(30,29,27,0.15);
+    padding:36px 28px;
+    background:var(--white);
+    display:flex;flex-direction:column;
+  }
+  .price-card.featured{
+    border-color:var(--iron);
+    background:var(--iron);
+    color:var(--white);
+  }
+  .price-name{font-family:var(--mono);font-size:13px;text-transform:uppercase;letter-spacing:0.06em;color:var(--ember);}
+  .price-card.featured .price-name{color:var(--brass);}
+  .price-amt{
+    font-family:var(--display);font-weight:900;font-size:44px;
+    margin-top:14px;
+  }
+  .price-amt span{font-size:16px;font-weight:500;font-family:var(--body);color:var(--steel);}
+  .price-card.featured .price-amt span{color:#B8B6AF;}
+  .price-desc{font-size:14px;color:var(--steel);margin-top:12px;line-height:1.6;}
+  .price-card.featured .price-desc{color:#CFCDC7;}
+  .price-list{list-style:none;margin-top:24px;flex-grow:1;}
+  .price-list li{
+    font-size:14px;padding:9px 0;
+    border-top:1px solid rgba(30,29,27,0.08);
+    display:flex;gap:10px;
+  }
+  .price-card.featured .price-list li{border-top-color:rgba(250,249,246,0.12);}
+  .price-list li::before{content:'—';color:var(--ember);flex-shrink:0;}
+  .price-card .btn-ghost{margin-top:28px;align-self:flex-start;}
+  .price-card.featured .btn-ghost{color:var(--white);border-color:var(--white);}
+  .price-card.featured .btn-ghost:hover{color:var(--ember-bright);border-color:var(--ember-bright);}
+
+  /* ---------- About ---------- */
+  .about-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:64px;
+    align-items:center;
+  }
+  @media (max-width:820px){.about-grid{grid-template-columns:1fr;}}
+  .about-text p{color:var(--steel);font-size:16px;line-height:1.7;margin-bottom:18px;}
+  .stat-row{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:12px;}
+  .stat{border-left:2px solid var(--ember);padding-left:16px;}
+  .stat .n{font-family:var(--display);font-weight:900;font-size:40px;}
+  .stat .l{font-family:var(--mono);font-size:12px;color:var(--steel);text-transform:uppercase;letter-spacing:0.05em;}
+
+  /* ---------- Book ---------- */
+  .book-band{background:var(--iron);color:var(--white);text-align:center;}
+  .book-band .section-head{margin:0 auto 40px;text-align:center;}
+  .book-band h2{color:var(--white);}
+  .book-band .section-label{color:var(--brass);}
+  .book-embed{
+    max-width:520px;margin:0 auto;
+    background:#2a2926;
+    border:1px dashed rgba(250,249,246,0.3);
+    padding:48px 32px;
+    text-align:center;
+  }
+  .book-embed p{color:#B8B6AF;font-size:14px;font-family:var(--mono);margin-bottom:20px;}
+
+  /* ---------- Footer ---------- */
+  footer{padding:56px 0 40px;}
+  .footer-grid{
+    display:flex;justify-content:space-between;align-items:flex-end;
+    flex-wrap:wrap;gap:24px;
+  }
+  .footer-links{display:flex;gap:28px;font-size:14px;font-weight:600;}
+  .footer-links a:hover{color:var(--ember);}
+  .footer-bottom{
+    margin-top:40px;padding-top:24px;
+    border-top:1px solid rgba(30,29,27,0.12);
+    display:flex;justify-content:space-between;
+    font-family:var(--mono);font-size:12px;color:var(--steel);
+    flex-wrap:wrap;gap:12px;
+  }
+
+  .reveal{opacity:0;transform:translateY(16px);transition:opacity 0.6s ease, transform 0.6s ease;}
+  .reveal.in{opacity:1;transform:translateY(0);}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a href="#top" class="logo">
+      <svg class="mark" viewBox="0 0 26 26" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M2 16h6l2-3h6l3 3h5v3H2z"/>
+        <path d="M11 19h4v4h-4z"/>
+        <path d="M5 13l2-4h12l2 4z" opacity="0.55"/>
+      </svg>
+      Anvil Web Co.
+    </a>
+    <div class="nav-links">
+      <a href="#work">Work</a>
+      <a href="#process">Process</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#about">About</a>
+    </div>
+    <a href="#book" class="nav-cta">Book a call</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <svg class="hero-anvil" viewBox="0 0 200 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M10 120h60l16-24h48l24 24h32v22H10z" fill="var(--iron)"/>
+    <path d="M85 142h30v18h-30z" fill="var(--iron)"/>
+    <path d="M40 100l16-30h88l16 30z" fill="var(--iron)" opacity="0.6"/>
+  </svg>
+  <div class="wrap">
+    <div class="eyebrow">Custom-built websites</div>
+    <h1>We forge websites<br>that <span class="strike-word" id="strikeWord">win clients</span>.</h1>
+    <p class="lede">Anvil Web Co. builds custom websites for law firms, dental practices, and contractors — the businesses stuck choosing between a $200 template and a $20,000 agency. We're neither.</p>
+    <div class="hero-cta-row">
+      <a href="#book" class="btn-primary">Book a free consult →</a>
+      <a href="#work" class="btn-ghost">See the work</a>
+    </div>
+  </div>
+</header>
+
+<div class="seam">
+  <svg preserveAspectRatio="none" viewBox="0 0 1200 28"><path d="M0 14 L40 6 L80 20 L120 8 L160 18 L200 10 L240 16 L280 6 L320 20 L360 10 L400 16 L440 8 L480 18 L520 10 L560 16 L600 6 L640 20 L680 10 L720 16 L760 8 L800 18 L840 10 L880 16 L920 6 L960 20 L1000 10 L1040 16 L1080 8 L1120 18 L1160 10 L1200 14" stroke="rgba(30,29,27,0.18)" stroke-width="1.5" fill="none"/></svg>
+</div>
+
+<section class="for-band">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="section-label">Who this is for</div>
+      <h2 style="color:var(--white)">Built for businesses that live on referrals.</h2>
+    </div>
+    <div class="for-grid">
+      <div class="for-card reveal">
+        <span class="num">01</span>
+        <h3>Law firms</h3>
+        <p>A site that reads as established, not a bar-association template from 2014.</p>
+      </div>
+      <div class="for-card reveal">
+        <span class="num">02</span>
+        <h3>Dental &amp; med spas</h3>
+        <p>Booking front and center, before/after galleries that actually load fast.</p>
+      </div>
+      <div class="for-card reveal">
+        <span class="num">03</span>
+        <h3>Contractors</h3>
+        <p>Project galleries, service-area pages, and a quote form that doesn't get ignored.</p>
+      </div>
+      <div class="for-card reveal">
+        <span class="num">04</span>
+        <h3>Real estate</h3>
+        <p>A personal brand site that outperforms your brokerage's cookie-cutter page.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="process">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="section-label">How it works</div>
+      <h2>Four steps. No surprises.</h2>
+      <p>Every project moves through the same sequence — you always know what's next and what it costs before it costs anything.</p>
+    </div>
+    <div class="process-list">
+      <div class="process-item reveal">
+        <div class="p-num">01</div>
+        <h3>Free consult</h3>
+        <p class="p-desc">A 30-minute call. We talk about your business, your current site (if you have one), and what's actually holding back leads.</p>
+      </div>
+      <div class="process-item reveal">
+        <div class="p-num">02</div>
+        <h3>Scope &amp; quote</h3>
+        <p class="p-desc">You get a fixed quote and timeline in writing within 48 hours — no vague hourly estimates.</p>
+      </div>
+      <div class="process-item reveal">
+        <div class="p-num">03</div>
+        <h3>Build</h3>
+        <p class="p-desc">Typically 2–4 weeks. You see progress at each milestone, not just a reveal at the end.</p>
+      </div>
+      <div class="process-item reveal">
+        <div class="p-num">04</div>
+        <h3>Launch &amp; support</h3>
+        <p class="p-desc">Site goes live on your domain. Optional monthly plan covers updates, hosting, and small changes.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="seam">
+  <svg preserveAspectRatio="none" viewBox="0 0 1200 28"><path d="M0 14 L40 6 L80 20 L120 8 L160 18 L200 10 L240 16 L280 6 L320 20 L360 10 L400 16 L440 8 L480 18 L520 10 L560 16 L600 6 L640 20 L680 10 L720 16 L760 8 L800 18 L840 10 L880 16 L920 6 L960 20 L1000 10 L1040 16 L1080 8 L1120 18 L1160 10 L1200 14" stroke="rgba(30,29,27,0.18)" stroke-width="1.5" fill="none"/></svg>
+</div>
+
+<section id="work">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="section-label">Selected work</div>
+      <h2>Placeholder projects — your first case study goes here.</h2>
+      <p>These slots are ready for real client work. Swap them in as you complete projects.</p>
+    </div>
+    <div class="work-grid">
+      <div class="work-card reveal">
+        <div class="work-thumb" style="background:#DCD8CC;">[ project screenshot ]</div>
+        <div class="work-body">
+          <div class="work-tag">Law firm</div>
+          <h3>Case study coming soon</h3>
+          <p>Add your first client project — before/after, results, timeline.</p>
+        </div>
+      </div>
+      <div class="work-card reveal">
+        <div class="work-thumb" style="background:#DCD8CC;">[ project screenshot ]</div>
+        <div class="work-body">
+          <div class="work-tag">Contractor</div>
+          <h3>Case study coming soon</h3>
+          <p>Add your first client project — before/after, results, timeline.</p>
+        </div>
+      </div>
+      <div class="work-card reveal">
+        <div class="work-thumb" style="background:#DCD8CC;">[ project screenshot ]</div>
+        <div class="work-body">
+          <div class="work-tag">Dental practice</div>
+          <h3>Case study coming soon</h3>
+          <p>Add your first client project — before/after, results, timeline.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="pricing" style="background:var(--stone-dim);">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="section-label">Investment</div>
+      <h2>Pricing ranges, not mystery quotes.</h2>
+      <p>Every project is custom-quoted after your consult — these ranges are here to set expectations and filter fit, not to be booked directly.</p>
+    </div>
+    <div class="price-grid">
+      <div class="price-card reveal">
+        <div class="price-name">Foundation</div>
+        <div class="price-amt">$2.5k<span> – $4k</span></div>
+        <p class="price-desc">A focused single-service site. Good for a solo practitioner or new business.</p>
+        <ul class="price-list">
+          <li>Up to 5 pages</li>
+          <li>Mobile-first design</li>
+          <li>Contact / quote form</li>
+          <li>Basic local SEO setup</li>
+        </ul>
+        <a href="#book" class="btn-ghost">Book a consult →</a>
+      </div>
+      <div class="price-card featured reveal">
+        <div class="price-name">Forged</div>
+        <div class="price-amt">$5k<span> – $9k</span></div>
+        <p class="price-desc">Full custom build for a practice or firm ready to lead its local market.</p>
+        <ul class="price-list">
+          <li>Up to 12 pages</li>
+          <li>Booking / scheduling integration</li>
+          <li>Case studies or portfolio system</li>
+          <li>SEO + analytics setup</li>
+          <li>30 days post-launch support</li>
+        </ul>
+        <a href="#book" class="btn-ghost">Book a consult →</a>
+      </div>
+      <div class="price-card reveal">
+        <div class="price-name">Retainer</div>
+        <div class="price-amt">$300<span>+ /mo</span></div>
+        <p class="price-desc">Ongoing updates, hosting, and small changes after launch — for any tier.</p>
+        <ul class="price-list">
+          <li>Hosting &amp; monitoring</li>
+          <li>Content updates</li>
+          <li>Monthly performance check</li>
+          <li>Priority turnaround</li>
+        </ul>
+        <a href="#book" class="btn-ghost">Ask about retainers →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap">
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <div class="section-label">About Anvil</div>
+        <h2 style="margin-bottom:20px;">Every site is built by hand. No templates, no page builders.</h2>
+        <p>Most local businesses get stuck choosing between a cheap template that looks like everyone else's, or an agency quote that doesn't make sense for a single-location business.</p>
+        <p>Anvil exists for the businesses in between — ones that need something real, custom, and fast, without the six-figure agency overhead.</p>
+        <div class="stat-row">
+          <div class="stat">
+            <div class="n">2–4</div>
+            <div class="l">Weeks to launch</div>
+          </div>
+          <div class="stat">
+            <div class="n">100%</div>
+            <div class="l">Custom-coded</div>
+          </div>
+        </div>
+      </div>
+      <div class="reveal">
+        <svg viewBox="0 0 400 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="400" height="320" fill="var(--stone-dim)"/>
+          <path d="M60 220h120l30-46h96l48 46h60v40H60z" fill="var(--iron)"/>
+          <path d="M170 260h60v34h-60z" fill="var(--iron)"/>
+          <path d="M100 180l30-56h176l30 56z" fill="var(--iron)" opacity="0.55"/>
+          <circle cx="200" cy="80" r="6" fill="var(--ember)"/>
+          <circle cx="222" cy="64" r="3" fill="var(--ember-bright)"/>
+          <circle cx="180" cy="60" r="2.5" fill="var(--brass)"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="book-band" id="book">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="section-label">Get started</div>
+      <h2>Book your free 30-minute consult.</h2>
+      <p style="color:#B8B6AF;">No pressure, no obligation. We'll talk through your goals and whether Anvil's the right fit.</p>
+    </div>
+    <div class="book-embed">
+      <p>[ Cal.com / Calendly booking widget embeds here ]</p>
+      <a href="#" class="btn-primary">Connect your scheduler →</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <a href="#top" class="logo">
+        <svg class="mark" viewBox="0 0 26 26" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M2 16h6l2-3h6l3 3h5v3H2z"/>
+          <path d="M11 19h4v4h-4z"/>
+          <path d="M5 13l2-4h12l2 4z" opacity="0.55"/>
+        </svg>
+        Anvil Web Co.
+      </a>
+      <div class="footer-links">
+        <a href="#work">Work</a>
+        <a href="#process">Process</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#book">Book a call</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Anvil Web Co.</span>
+      <span>hello@anvilwebco.com</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Scroll reveal
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, {threshold:0.15});
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // Signature: one-time spark strike on the hero accent word
+  window.addEventListener('DOMContentLoaded', () => {
+    const word = document.getElementById('strikeWord');
+    if(!word) return;
+    const rect = word.getBoundingClientRect();
+    const container = document.querySelector('.hero');
+    const originX = rect.left - container.getBoundingClientRect().left + rect.width * 0.15;
+    const originY = rect.top - container.getBoundingClientRect().top;
+
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if(reduced) return;
+
+    for(let i=0;i<14;i++){
+      const s = document.createElement('div');
+      s.className = 'spark';
+      s.style.left = originX + 'px';
+      s.style.top = originY + 'px';
+      container.appendChild(s);
+      const angle = Math.random() * Math.PI - Math.PI/2 - Math.PI/2 + Math.random()*0.6;
+      const dist = 40 + Math.random()*70;
+      const dx = Math.cos(angle - Math.PI/2) * dist;
+      const dy = Math.sin(angle - Math.PI/2) * dist - 20;
+      s.animate([
+        {transform:'translate(0,0)', opacity:1},
+        {transform:`translate(${dx}px, ${dy + 60}px)`, opacity:0}
+      ], {duration: 700 + Math.random()*400, easing:'cubic-bezier(.2,.8,.3,1)', delay: 200 + Math.random()*150});
+      setTimeout(()=> s.remove(), 1400);
+    }
+  });
+</script>
+
+</body>
+</html>
